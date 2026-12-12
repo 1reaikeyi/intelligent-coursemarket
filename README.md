@@ -19,91 +19,13 @@
 
 # 前端说明
 
-| 多模态 | <img src="说明/1.png" alt="封面" style="zoom:50%;" /> |
-| ------ | ----------------------------------------------------- |
-|        |                                                       |
+| 多模态 | <img src="前端功能/说明/1.png" alt="封面" style="zoom:50%;" /> |
+| ------ | ------------------------------------------------------------ |
+|        |                                                              |
 
 # 后端说明
 
-## RAG智能体
-
-```mermaid
-flowchart TD
-    %% ==================== 样式定义 ====================
-    classDef fe fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px;
-    classDef ctrl fill:#bbdefb,stroke:#1565c0,stroke-width:2px;
-    classDef svc fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px;
-    classDef ag fill:#ffecb3,stroke:#f57f17,stroke-width:2px;
-    classDef rd fill:#ffccbc,stroke:#bf360c,stroke-width:2px;
-    classDef llm fill:#b2ebf2,stroke:#006064,stroke-width:2px;
-
-    %% ==================== 1. 完整对话请求链路 ====================
-    subgraph MAIN ["【完整对话请求链路】"]
-        direction TB
-        Start(("前端传参<br/>question + sessionId")):::fe
-        
-        C1["AgentController.chat()"]:::ctrl
-        C2["AgentServiceImpl.chat()"]:::svc
-        
-        S1["1. 调用独立RouteAgent意图识别(无记忆专用routeChatClient)<br/>2. 清洗路由返回文本<br/>解析AgentTypeEnum智			能体标识<br/>3. SpringUtil动态扫描所有Agent实现类<br/>匹配对应业务智能体"]:::svc
-        subgraph MATCH ["智能体路由匹配"]
-            direction TB
-            M1["KNOWLEDGE → KnowledgeAgent<br/>（纯RAG知识库问答）"]:::ag
-            M2["RECOMMEND → RecommendAgent<br/>（Tool课程工具调用）"]:::ag
-            M3["ROUTE / 无匹配 → chat处理"]:::ag
-        end
-        
-        S4["执行目标Agent.processStream()<br/>返回Flux流式事件流"]:::svc
-        
-        subgraph FLUX ["Flux 流式事件处理细节"]
-            direction TB
-            F1["4.1 Redis Hash写入<br/>GENERATE_STATUS_KEY（标记生成中）"]:::rd
-            F2["4.2 Reactor流式逐块<br/>返回文本DATA事件"]:::llm
-            F3["4.3 前端stop → 删除Redis标识<br/>takeWhile终止流"]:::rd
-            F4["4.4 流结束读取ToolResultHolder<br/>封装PARAM结构化事件返回前端"]:::ag
-            F5["4.5 会话取消/完成 → 自动清理Redis标记<br/>保存中断对话历史"]:::rd
-        end
-        
-        %% 主链路连线
-        Start --> C1 --> C2 --> S1
-        S1 --> M1
-        S1 --> M2
-        S1 --> M3
-        M1 --> S4
-        M2 --> S4
-        M3 --> S4
-        S4 --> F1 --> F2
-        F2 -->|流正常结束| F4 --> F5
-        
-        %% 流内中断连线
-        F2 -.->|前端stop触发| F3
-        F3 -.->|takeWhile终止| F2
-    end
-
-    %% ==================== 2. 停止生成流程 ====================
-    subgraph STOP_FLOW ["【停止生成流程】"]
-        direction LR
-        SS(("前端调用stop(sessionId)<br/>RouteAgent.stop()")):::fe
-        SD["删除Redis会话生成状态HashKey"]:::rd
-        ST["takeWhile判断key不存在<br/>直接终止LLM调用，释放资源"]:::llm
-        
-        SS --> SD --> ST
-    end
-
-    %% ==================== 3. 单智能体内部执行模板 ====================
-    subgraph ABSTRACT ["【单智能体内部执行模板 (AbstractAgent抽象封装)】"]
-        direction TB
-        A1["1. 生成全局唯一requestId，绑定单次请求<br/>2. 构建ChatRequest,注入：系统提示词 / 工具列表 / RAG检索Advisor 				/ 工具上下文<br/>3. 流式调用LLM,逐块封装ChatEventVO事件<br/>4. 完成后读取本次请求全部工具调用结果,追加结构				化参数事件<br/>5. 统一处理会话记忆读写、中断兜底记录"]:::ag
-    end
-
-    %% ==================== 跨模块关联 ====================
-    %% 业务智能体基于抽象模板执行
-    M1 -.-o|执行业务| A1
-    
-    %% 停止流程与主链路的交互
-    F3 -.->|调用| SD
-    ST -.->|中断信号| F2
-```
+- [RAG智能体](说明/RAG智能体.md)
 
 ## 循环智能体
 
@@ -161,6 +83,3 @@ MCP（Model Context Protocol）把「工具能力」与「对话应用」彻底�
 2. **启动期（客户端）**：`spring-ai-starter-mcp-client-webflux` 依据 `spring.ai.mcp.client.streamable-http.connections.weather-server` 配置连接 `http://localhost:8081/mcp`，自动装配 `ToolCallbackProvider` 并完成 `tools/list` 拉取。
 3. **对话期**：`ChatClient` 携带 MCP 工具定义发送给模型；模型决定调用某工具并返回 `tool_call`（工具名 + 参数）；客户端经 MCP 协议下发 `tools/call`，服务端执行对应 `@Tool` 方法并返回结果；结果回填对话上下文后由模型生成最终回答。
 4. **结果透传**：服务端工具均以结构化对象/文本返回（如 `WeatherDTO` 的字段通过 `@JsonPropertyDescription` 描述），保证模型能稳定理解字段语义，而非依赖自然语言猜测。
-
-
-

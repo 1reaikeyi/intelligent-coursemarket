@@ -15,6 +15,7 @@
         <module>manage</module>
         <module>intelligent-graph-circulate</module>
         <module>intelligent-graph-route</module>
+        <module>intelligent-gateway</module>
     </modules>
 
     <properties>
@@ -49,11 +50,11 @@
                 <scope>import</scope>
             </dependency>
             
-            <!-- mysql驱动 -->
+            <!-- pgsql驱动 -->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
-                <version>8.0.32</version>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>42.7.8</version>
                 <scope>runtime</scope>
             </dependency>
             <dependency>

@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicReference;
 @RequiredArgsConstructor
 public class SystemPromptConfig {
 
-    @Value("${chat.ai.prompt.system.chat.file:classpath:system-message.txt}")
+    @Value("${chat.ai.prompt.system.file:classpath:system-message.txt}")
     private String systemChatFilePath;
 
     private final AtomicReference<String> chatSystemMessage = new AtomicReference<>();

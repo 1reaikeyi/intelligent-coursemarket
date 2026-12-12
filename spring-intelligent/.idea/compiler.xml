@@ -10,6 +10,7 @@
         <module name="intelligent-audio-api" />
         <module name="intelligent-manage-api" />
         <module name="intelligent-graph-circulate-model" />
+        <module name="intelligent-gateway" />
         <module name="intelligent-base" />
         <module name="intelligent-visual-api" />
         <module name="intelligent-graph-route-model" />

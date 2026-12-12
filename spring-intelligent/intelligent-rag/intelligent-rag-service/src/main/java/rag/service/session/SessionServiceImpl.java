@@ -174,7 +174,7 @@ public class SessionServiceImpl extends ServiceImpl<SessionMapper, Session> impl
      */
     @Override
     public void deleteHistorySession(String sessionId) {
-        //1删除mysql
+        //1删除数据库记录
         this.remove(new LambdaQueryWrapper<Session>()
                 .eq(Session::getSessionId, sessionId));
         chatRecordService.remove(new LambdaQueryWrapper<ChatRecord>()

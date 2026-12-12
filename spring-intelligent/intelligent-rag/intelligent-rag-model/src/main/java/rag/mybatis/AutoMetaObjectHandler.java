@@ -1,4 +1,4 @@
-package rag.model.mybatis;
+package rag.mybatis;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import org.apache.ibatis.reflection.MetaObject;

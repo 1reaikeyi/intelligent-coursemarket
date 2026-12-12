@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: route
+  profiles:
+    active: dev
+  config:
+    import:
+      - classpath:session.yml
+  datasource:
+    url: jdbc:postgresql://192.168.80.130:5432/use_graph_route
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: ${DB_PASSWORD}
+  ai:
+    openai:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      api-key: ${PATH_ai_aliyun_api}
+      chat:
+        options:
+          model: qwen3.8-max-0902
+
+
+prompt:
+  # 系统提示词文件路径，用于定义AI助手的角色和技能
+  system:
+    route-agent:
+      file: classpath:route-agent-system-message.txt
+    id-agent:
+      file: classpath:id-agent-system-message.txt
+    price-agent:
+      file: classpath:price-agent-system-message.txt
+    context-agent:
+      file: classpath:context-agent-system-message.txt
+    comprehensive-agent:
+      file: classpath:comprehensive-agent-system-message.txt
+
+
+
+
+
