@@ -1,0 +1,16 @@
+# springIOC
+spring:
+  application:
+    name: course-generator
+  # 项目配置文件
+  profiles:
+    active: dev
+  # 导入文件
+  config:
+    import: classpath:postgre.yml,classpath:postgre-dev.yml
+
+
+
+
+
+

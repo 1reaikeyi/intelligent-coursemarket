@@ -1,0 +1,5 @@
+# Spring配置
+server:
+  port: 1085
+  servlet:
+    context-path: /circulate

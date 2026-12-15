@@ -1,0 +1,19 @@
+server:
+  port: 1801
+  tomcat:
+    uri-encoding: UTF-8
+  servlet:
+    context-path: /rag
+  
+#mybatis配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/**/*.xml
+  
+chat:
+  ai:
+    prompt:
+      system:
+        file: classpath:system-message.txt

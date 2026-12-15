@@ -1,0 +1,7 @@
+spring:
+  # PostgreSQL 数据库配置
+  datasource:
+    driver-class-name: ${course.datasource.driver-class-name}
+    url: jdbc:postgresql://${course.datasource.host}:${course.datasource.port}/${course.datasource.database}
+    username: ${course.datasource.username}
+    password: ${course.datasource.password}

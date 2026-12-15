@@ -36,81 +36,48 @@ RAG 问答流程：用户创建或选择会话 → 提交 question 和 sessionId
 
 ```mermaid
 flowchart TD
-    %% ==================== 样式定义 ====================
     classDef fe fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px;
     classDef ctrl fill:#bbdefb,stroke:#1565c0,stroke-width:2px;
     classDef svc fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px;
-    classDef ag fill:#ffecb3,stroke:#f57f17,stroke-width:2px;
+    classDef store fill:#fff9c4,stroke:#f9a825,stroke-width:2px;
     classDef rd fill:#ffccbc,stroke:#bf360c,stroke-width:2px;
     classDef llm fill:#b2ebf2,stroke:#006064,stroke-width:2px;
-
-    %% ==================== 1. 完整对话请求链路 ====================
-    subgraph MAIN ["【完整对话请求链路】"]
+    subgraph CHAT ["RAG 问答主链路"]
         direction TB
-        Start(("前端传参<br/>question + sessionId")):::fe
-        
-        C1["AgentController.chat()"]:::ctrl
-        C2["AgentServiceImpl.chat()"]:::svc
-        
-        S1["1. 调用独立RouteAgent意图识别(无记忆专用routeChatClient)<br/>2. 清洗路由返回文本<br/>解析AgentTypeEnum智能体标识<br/>3. SpringUtil动态扫描所有Agent实现类<br/>匹配对应业务智能体"]:::svc
-        subgraph MATCH ["智能体路由匹配"]
-            direction TB
-            M1["KNOWLEDGE → KnowledgeAgent<br/>（纯RAG知识库问答）"]:::ag
-            M2["RECOMMEND → RecommendAgent<br/>（Tool课程工具调用）"]:::ag
-            M3["ROUTE / 无匹配 → chat处理"]:::ag
-        end
-        
-        S4["执行目标Agent.processStream()<br/>返回Flux流式事件流"]:::svc
-        
-        subgraph FLUX ["Flux 流式事件处理细节"]
-            direction TB
-            F1["4.1 Redis Hash写入<br/>GENERATE_STATUS_KEY（标记生成中）"]:::rd
-            F2["4.2 Reactor流式逐块<br/>返回文本DATA事件"]:::llm
-            F3["4.3 前端stop → 删除Redis标识<br/>takeWhile终止流"]:::rd
-            F4["4.4 流结束读取ToolResultHolder<br/>封装PARAM结构化事件返回前端"]:::ag
-            F5["4.5 会话取消/完成 → 自动清理Redis标记<br/>保存中断对话历史"]:::rd
-        end
-        
-        %% 主链路连线
-        Start --> C1 --> C2 --> S1
-        S1 --> M1
-        S1 --> M2
-        S1 --> M3
-        M1 --> S4
-        M2 --> S4
-        M3 --> S4
-        S4 --> F1 --> F2
-        F2 -->|流正常结束| F4 --> F5
-        
-        %% 流内中断连线
-        F2 -.->|前端stop触发| F3
-        F3 -.->|takeWhile终止| F2
+        S1(("前端传参 question + sessionId")):::fe
+        C1["EmbeddingController.chat() SSE 流式返回"]:::ctrl
+        C2["RagServiceImpl.chat(question, sessionId)"]:::svc
+        C3["异步更新会话标题，加载历史消息"]:::svc
+        C4{"VectorStore 相似度检索 阈值0.6 TopK 2"}:::svc
+        C5["未命中：返回提示，不调用模型"]:::svc
+        C6["命中：拼接提示词、上下文、用户问题"]:::svc
+        C7["写入 Redis 标记会话生成中"]:::rd
+        C8["流式调用 LLM"]:::llm
+        C9["逐块推送 DATA 事件"]:::svc
+        C10{"监听 Redis 状态标记"}:::rd
+        C11["流结束：STOP 事件，清理标记，保存会话"]:::svc
+        S1 --> C1 --> C2 --> C3 --> C4
+        C4 -- 未召回文档 --> C5
+        C4 -- 召回文档 --> C6 --> C7 --> C8 --> C9 --> C10
+        C10 -- 标记存在继续输出 --> C9
+        C10 -- 流结束 --> C11
     end
-
-    %% ==================== 2. 停止生成流程 ====================
-    subgraph STOP_FLOW ["【停止生成流程】"]
-        direction LR
-        SS(("前端调用stop(sessionId)<br/>RouteAgent.stop()")):::fe
-        SD["删除Redis会话生成状态HashKey"]:::rd
-        ST["takeWhile判断key不存在<br/>直接终止LLM调用，释放资源"]:::llm
-        
-        SS --> SD --> ST
-    end
-
-    %% ==================== 3. 单智能体内部执行模板 ====================
-    subgraph ABSTRACT ["【单智能体内部执行模板 (AbstractAgent抽象封装)】"]
+    subgraph MEM ["会话记忆与历史会话"]
         direction TB
-        A1["1. 生成全局唯一requestId，绑定单次请求<br/>2. 构建ChatRequest,注入：系统提示词 / 工具列表 / RAG检索Advisor / 工具上下文<br/>3. 流式调用LLM,逐块封装ChatEventVO事件<br/>4. 完成后读取本次请求全部工具调用结果,追加结构化参数事件<br/>5. 统一处理会话记忆读写、中断兜底记录"]:::ag
+        H1["ChatMemory 读写历史"]:::svc
+        H2["Mysql 持久化 chat_session / chat_record"]:::store
+        H3["历史会话按时间分组"]:::svc
+        H4["删除会话同步清理记录与缓存"]:::svc
+        H1 --> H2
+        H2 --> H3
+        H2 --> H4
     end
 
-    %% ==================== 跨模块关联 ====================
-    %% 业务智能体基于抽象模板执行
-    M1 -.-o|执行业务| A1
-    
-    %% 停止流程与主链路的交互
-    F3 -.->|调用| SD
-    ST -.->|中断信号| F2
+    C3 -. 加载历史 .-> H1
+    C11 -. 保存本次消息 .-> H2
 ```
+
+
 
 **第四：数据建模**
 

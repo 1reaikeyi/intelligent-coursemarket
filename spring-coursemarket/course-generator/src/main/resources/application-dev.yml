@@ -1,0 +1,11 @@
+#端口
+server:
+  port: 8080
+logging:
+  level:
+    root: info
+    org.springframework.web: info
+    org.springframework.web.bind: info
+
+
+

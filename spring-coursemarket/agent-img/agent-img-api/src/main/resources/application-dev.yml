@@ -1,0 +1,17 @@
+server:
+  port: 1802
+  servlet:
+    context-path: /img
+  tomcat:
+    uri-encoding: UTF-8
+
+
+logging:
+  level:
+    root: info
+    org.springframework.web: info
+    org.springframework.web.bind: info
+
+img:
+  width-max: 1680
+  depth-max: 1680

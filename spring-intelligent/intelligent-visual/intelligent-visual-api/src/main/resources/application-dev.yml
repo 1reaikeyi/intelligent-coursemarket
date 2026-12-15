@@ -1,9 +1,0 @@
-server:
-  port: 1802
-  tomcat:
-    uri-encoding: UTF-8
-logging:
-  level:
-    root: info
-    org.springframework.web: info
-    org.springframework.web.bind: info

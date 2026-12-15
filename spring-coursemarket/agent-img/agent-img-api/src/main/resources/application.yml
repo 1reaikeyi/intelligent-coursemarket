@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: intelligent-img
+  profiles:
+    active: dev
+  config:
+    import: 
+      - classpath:application-dev.yml
+      - nacos:intelligent-img.yaml?group=DEFAULT_GROUP
+     
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.80.130:8848
+        namespace: dev
+        group: DEFAULT_GROUP
+        username: nacos
+        password: admincentosio
+        cluster-name: BJ
+       
+      config:
+        server-addr: 192.168.80.130:8848
+        namespace: dev
+        group: DEFAULT_GROUP
+        file-extension: yaml
+        refresh-enabled: true
+        username: nacos
+        password: admincentosio
+        # extension-configs:
+        #   -data-id: mybatis.yaml
+        #    group: DEFAULT_GROUP
+        #    refresh: true
+        # shared-configs:
+        #   -data-id: swagger-${spring.profiles.active}.yaml
+        #    group: DEFAULT_GROUP
+        #    refresh: true  #profiles默认为dev
+
+
+
+  
+
+
+
+
+

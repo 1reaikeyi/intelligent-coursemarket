@@ -1,0 +1,20 @@
+server:
+  port: 1803
+  servlet:
+    context-path: /graph-route
+  tomcat:
+    uri-encoding: UTF-8
+
+prompt:
+  # 系统提示词文件路径，用于定义AI助手的角色和技能
+  system:
+    route-agent:
+      file: classpath:route-agent-system-message.txt
+    id-agent:
+      file: classpath:id-agent-system-message.txt
+    price-agent:
+      file: classpath:price-agent-system-message.txt
+    context-agent:
+      file: classpath:context-agent-system-message.txt
+    comprehensive-agent:
+      file: classpath:comprehensive-agent-system-message.txt

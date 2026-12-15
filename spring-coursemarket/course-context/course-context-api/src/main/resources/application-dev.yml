@@ -1,0 +1,14 @@
+server:
+  port: 2801
+  tomcat:
+    uri-encoding: UTF-8
+  servlet:
+    context-path: /context
+
+#mybatis配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/**/*.xml
+
