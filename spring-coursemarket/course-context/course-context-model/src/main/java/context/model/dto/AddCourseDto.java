@@ -1,78 +1,70 @@
-package manage.model.dto;
+package context.model.dto;
 
-import com.xuecheng.base.exception.ValidationGroups;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import com.branch.exception.ValidationGroups;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.Size;
-import java.math.BigDecimal;
 
-/**
- * @description 添加课程dto
- * @author Mr.M
- * @date 2022/9/7 17:40
- * @version 1.0
- */
 @Data
-@ApiModel(value="AddCourseDto", description="新增课程基本信息")
+@Schema(name = "AddCourseDto", description = "新增课程基本信息")
 public class AddCourseDto {
 
- @NotEmpty(message = "新增课程名称不能为空",groups={ValidationGroups.Inster.class})
- @NotEmpty(message = "修改课程名称不能为空",groups={ValidationGroups.Update.class})
-// @NotEmpty(message = "课程名称不能为空")
- @ApiModelProperty(value = "课程名称", required = true)
- private String name;
+    @Schema(description = "课程名称", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "新增课程名称不能为空", groups = {ValidationGroups.Insert.class})
+    @NotEmpty(message = "修改课程名称不能为空", groups = {ValidationGroups.Update.class})
+    private String name;
 
- @NotEmpty(message = "适用人群不能为空")
- @Size(message = "适用人群内容过少",min = 10)
- @ApiModelProperty(value = "适用人群", required = true)
- private String users;
+    @Schema(description = "适用人群", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "适用人群不能为空")
+    @Size(message = "适用人群内容过少", min = 10)
+    private String users;
 
- @ApiModelProperty(value = "课程标签")
- private String tags;
+    @Schema(description = "课程标签")
+    private String tags;
 
- @NotEmpty(message = "课程分类不能为空")
- @ApiModelProperty(value = "大分类", required = true)
- private String mt;
+    @Schema(description = "大分类", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "课程分类不能为空")
+    private String mt;
 
- @NotEmpty(message = "课程分类不能为空")
- @ApiModelProperty(value = "小分类", required = true)
- private String st;
+    @Schema(description = "小分类", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "课程分类不能为空")
+    private String st;
 
- @NotEmpty(message = "课程等级不能为空")
- @ApiModelProperty(value = "课程等级", required = true)
- private String grade;
+    @Schema(description = "课程等级", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "课程等级不能为空")
+    private String grade;
 
- @ApiModelProperty(value = "教学模式（普通，录播，直播等）", required = true)
- private String teachmode;
+    @Schema(description = "教学模式（普通，录播，直播等）")
+    private String teachmode;
 
- @ApiModelProperty(value = "课程介绍")
- @Size(message = "课程描述内容过少",min = 10)
- private String description;
+    @Schema(description = "课程介绍")
+    @Size(message = "课程描述内容过少", min = 10)
+    private String description;
 
- @ApiModelProperty(value = "课程图片", required = true)
- private String pic;
+    @Schema(description = "课程图片")
+    private String pic;
 
- @NotEmpty(message = "收费规则不能为空")
- @ApiModelProperty(value = "收费规则，对应数据字典", required = true)
- private String charge;
+    @Schema(description = "收费规则，对应数据字典", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotEmpty(message = "收费规则不能为空")
+    private String charge;
 
- @ApiModelProperty(value = "价格")
- private Float price;
- @ApiModelProperty(value = "原价")
- private Float originalPrice;
+    @Schema(description = "价格")
+    private Float price;
 
+    @Schema(description = "原价")
+    private Float originalPrice;
 
- @ApiModelProperty(value = "qq")
- private String qq;
+    @Schema(description = "咨询qq")
+    private String qq;
 
- @ApiModelProperty(value = "微信")
- private String wechat;
- @ApiModelProperty(value = "电话")
- private String phone;
+    @Schema(description = "微信")
+    private String wechat;
 
- @ApiModelProperty(value = "有效期")
- private Integer validDays;
+    @Schema(description = "电话")
+    private String phone;
+
+    @Schema(description = "有效期天数")
+    private Integer validDays;
 }

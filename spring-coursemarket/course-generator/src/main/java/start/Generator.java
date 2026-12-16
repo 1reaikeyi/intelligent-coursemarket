@@ -42,12 +42,7 @@ public class Generator {
         pathInfo.put(OutputFile.xml, mapperXml);              
 
         FastAutoGenerator.create(jdbcProperties.getUrl(),jdbcProperties.getUsername(),jdbcProperties.getPassword())
-                .globalConfig(b -> b
-                        .author("flower")
-//                        .outputDir(model)
-                        .disableOpenDir()
-                        .commentDate("yyyy-MM-dd")
-                )
+                .globalConfig(b -> b.author("xy").disableOpenDir().commentDate("yyyy-MM-dd"))
                 .injectionConfig(b -> b.beforeOutputFile((TableInfo tableInfo, Map<String, Object> objectMap) -> {
                     hasGenerateFile.set(true);
                     String entityName = tableInfo.getEntityName();
@@ -60,7 +55,7 @@ public class Generator {
                     log.info("controller: {}/{}Controller.java", controller, entityName);
                 }))
                 .packageConfig(b -> b
-                        .parent("com.coursemarket")          // 项目统一父包
+                        .parent("com")          // 项目统一父包
                         .entity("model.entity")       // 实体包 com.coursemarket.model.entity
                         .mapper("mapper")              // Mapper 接口包 com.coursemarket.mapper
                         .service("service")            // Service 接口包 com.coursemarket.service

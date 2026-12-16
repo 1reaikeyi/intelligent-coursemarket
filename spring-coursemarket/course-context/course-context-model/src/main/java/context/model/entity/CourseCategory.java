@@ -8,14 +8,6 @@ import java.io.Serializable;
 import lombok.Getter;
 import lombok.Setter;
 
-/**
- * <p>
- * 课程分类
- * </p>
- *
- * @author flower
- * @since 2026-12-15
- */
 @Getter
 @Setter
 @TableName("course_category")

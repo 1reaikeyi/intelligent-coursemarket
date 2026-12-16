@@ -1,20 +1,20 @@
-package manage.model.dto;
+package context.model.dto;
 
-import com.xuecheng.content.model.po.CourseCategory;
+import context.model.entity.CourseCategory;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
-/**
- * @author Mr.M
- * @version 1.0
- * @description TODO
- * @date 2023/2/12 11:51
- */
+
 @Data
-public class CourseCategoryTreeDto extends CourseCategory implements java.io.Serializable {
+@Schema(description = "课程分类树形结构")
+public class CourseCategoryTreeDto extends CourseCategory implements Serializable {
 
-   //子节点
-   List<CourseCategoryTreeDto> childrenTreeNodes;
-
+    /**
+     * 子节点
+     */
+    @Schema(description = "子节点")
+    private List<CourseCategoryTreeDto> childrenTreeNodes;
 }

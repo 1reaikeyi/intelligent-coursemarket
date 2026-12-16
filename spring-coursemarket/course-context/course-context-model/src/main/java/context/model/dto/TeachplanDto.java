@@ -1,24 +1,29 @@
-package manage.model.dto;
+package context.model.dto;
 
-import com.xuecheng.content.model.po.Teachplan;
-import com.xuecheng.content.model.po.TeachplanMedia;
+import context.model.entity.Teachplan;
+import context.model.entity.TeachplanMedia;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 import java.util.List;
 
-/**
- * @author Mr.M
- * @version 1.0
- * @description 课程计划信息模型类
- * @date 2023/2/14 11:23
- */
 @Data
-@ToString
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+@Schema(description = "课程计划信息")
 public class TeachplanDto extends Teachplan {
-  //与媒资管理的信息
-   private TeachplanMedia teachplanMedia;
 
-  //小章节list
-   private List<TeachplanDto> teachPlanTreeNodes;
+    /**
+     * 与媒资管理的信息
+     */
+    @Schema(description = "与媒资管理的信息")
+    private TeachplanMedia teachplanMedia;
+
+    /**
+     * 小章节list
+     */
+    @Schema(description = "小章节列表")
+    private List<TeachplanDto> teachPlanTreeNodes;
 }

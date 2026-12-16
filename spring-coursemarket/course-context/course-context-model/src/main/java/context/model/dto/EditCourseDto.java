@@ -1,18 +1,13 @@
-package manage.model.dto;
+package context.model.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-/**
- * @author Mr.M
- * @version 1.0
- * @description TODO
- * @date 2023/2/14 10:22
- */
+
 @Data
+@Schema(description = "修改课程信息")
 public class EditCourseDto extends AddCourseDto {
 
- @ApiModelProperty(value = "课程id", required = true)
- private Long id;
-
+    @Schema(description = "课程id", requiredMode = Schema.RequiredMode.REQUIRED)
+    private Long id;
 }

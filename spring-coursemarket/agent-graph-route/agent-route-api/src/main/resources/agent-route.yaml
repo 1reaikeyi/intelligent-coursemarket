@@ -1,0 +1,45 @@
+# Nacos 配置中心配置文件（本地备份，需同步到 Nacos 控制台）
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://192.168.80.130:5432/use_rag
+    username: postgres
+    password: ${DB_PASSWORD}
+  data:
+    redis:
+      host: 192.168.80.130
+      port: 6379
+      password: ${DB_PASSWORD}
+      database: 0
+      timeout: 5000
+  ai:
+    openai:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      api-key: ${PATH_ai_aliyun_api}
+      chat:
+        options:
+          model: qwen3.8-max-0902
+# 接口文档配置（knife4j + springdoc-openapi3）
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  default-flat-param-object: true
+  group-configs:
+    - group: agent-route
+      packages-to-scan: graph.api
+      paths-to-match: /**
+
+knife4j:
+  enable: true
+  production: false
+  setting:
+    language: zh_cn
+    swagger-model-name: 实体类列表
+    enable-footer: false
+    enable-footer-custom: false
+
+

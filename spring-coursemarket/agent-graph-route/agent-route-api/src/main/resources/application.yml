@@ -1,12 +1,12 @@
 spring:
   application:
-    name: intelligent-route
+    name: agent-route
   profiles:
     active: dev
   config:
     import:
       - classpath:session.yml
-      - nacos:intelligent-route.yaml?group=DEFAULT_GROUP
+      - nacos:agent-route.yaml?group=DEFAULT_GROUP
 
   cloud:
     nacos:

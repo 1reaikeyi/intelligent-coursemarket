@@ -1,12 +1,12 @@
 spring:
   application:
-    name: intelligent-img
+    name: agent-img
   profiles:
     active: dev
   config:
     import: 
       - classpath:application-dev.yml
-      - nacos:intelligent-img.yaml?group=DEFAULT_GROUP
+      - nacos:agent-img.yaml?group=DEFAULT_GROUP
      
   cloud:
     nacos:

@@ -5,10 +5,36 @@ server:
   servlet:
     context-path: /context
 
+# 接口文档配置
+# knife4j 文档（推荐，中文美化）	http://localhost:2801/context/doc.html
+# 原生 Swagger UI	             http://localhost:2801/context/swagger-ui.html
+# OpenAPI JSON（分组）	       http://localhost:2801/context/v3/api-docs/course-context
+# 业务接口示例	                http://localhost:2801/context/course/list
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  default-flat-param-object: true
+  group-configs:
+    - group: course-context
+      packages-to-scan: context.api
+      paths-to-match: /**
+
+knife4j:
+  enable: true
+  production: false
+  setting:
+    language: zh_cn
+    swagger-model-name: 实体类列表
+    enable-footer: false
+    enable-footer-custom: false
+
 #mybatis配置
 mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     map-underscore-to-camel-case: true
   mapper-locations: classpath:mapper/**/*.xml
-

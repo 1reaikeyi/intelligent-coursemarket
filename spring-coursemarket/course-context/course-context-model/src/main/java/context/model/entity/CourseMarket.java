@@ -9,14 +9,6 @@ import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
 
-/**
- * <p>
- * 课程营销信息
- * </p>
- *
- * @author flower
- * @since 2026-12-15
- */
 @Getter
 @Setter
 @TableName("course_market")

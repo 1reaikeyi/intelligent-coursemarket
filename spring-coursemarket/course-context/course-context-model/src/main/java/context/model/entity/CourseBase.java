@@ -9,14 +9,6 @@ import java.time.LocalDateTime;
 import lombok.Getter;
 import lombok.Setter;
 
-/**
- * <p>
- * 课程基本信息
- * </p>
- *
- * @author flower
- * @since 2026-12-15
- */
 @Getter
 @Setter
 @TableName("course_base")

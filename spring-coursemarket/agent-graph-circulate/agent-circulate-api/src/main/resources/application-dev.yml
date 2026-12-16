@@ -3,3 +3,9 @@ server:
   port: 1085
   servlet:
     context-path: /circulate
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 10MB
