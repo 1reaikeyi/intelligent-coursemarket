@@ -3,7 +3,7 @@
     <img src="https://img.shields.io/badge/Java-17+ -6DB33F?style=flat-square&logo=java&logoColor=white" alt="Java" />
     <img src="https://img.shields.io/badge/springCloud-2025.+ -6DB33F?style=flat-square&logo=springcloud &logoColor=white" alt="cloud" />
     <img src="https://img.shields.io/badge/SpringBoot-3.+ -6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
-    <img src="https://img.shields.io/badge/MySQL-8.+ -6DB33F?style=flat-square&logo=mysql&logoColor=white" alt="mysql" />
+    <img src="https://img.shields.io/badge/postgreSQL-17.0+ -6DB33F?style=flat-square&logo=postgresql&logoColor=white" alt="postgreSQL" />
     <img src="https://img.shields.io/badge/Redis-7.+ -6DB33F?style=flat-square&logo=redis&logoColor=white" alt="redis" />
     <img src="https://img.shields.io/badge/Spring%20AI-1.1.+ -6DB33F?style=flat-square&logo=spring&logoColor=white" alt="spring ai" />
     <img src="https://img.shields.io/badge/Node.js-20.+ -6DB33F?style=flat-square&logo=vuedotjs&logoColor=white" alt="vue" />
@@ -18,19 +18,19 @@
 
 # 后端说明
 
-​	spring ai open-ai
+spring ai open-ai
 
-- [RAG智能体](说明/RAG智能体.md)
+[RAG智能体](说明/RAG智能体.md)
 
-- [img智能体](说明/img智能体.md)
+[img智能体](说明/img智能体.md)
 
-  spring ai alibaba graph
+spring ai alibaba graph
 
-- [循环多节点智能体](说明/循环多节点智能体.md)
+[循环多节点智能体](说明/循环多节点智能体.md)
 
-- [路由多节点智能体](说明/路由多节点智能体.md)
+[路由多节点智能体](说明/路由多节点智能体.md)
 
-  spring mcp
+spring mcp
 
-- [MCP智能体](说明/MCP智能体.md)
+[MCP智能体](说明/MCP智能体.md)
 
