@@ -1,12 +1,11 @@
 package context.api;
 
 import com.branch.exception.ValidationGroups;
-import com.branch.response.PageParam;
-import context.model.dto.AddCourseDto;
-import context.model.dto.CourseBaseInfoDto;
-import context.model.dto.EditCourseDto;
-import context.model.dto.QueryCourseParamsDto;
-import context.model.entity.CourseBase;
+
+import com.branch.response.Result;
+import context.bo.AddCourseBO;
+import context.bo.EditCourseBO;
+import context.bo.QueryCourseParamsBO;
 import context.service.CourseBaseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -22,7 +21,7 @@ public class CourseBaseController {
     * 课程分页查询接口
     */
    @PostMapping("/course/list")
-   public Result list(@RequestBody QueryCourseParamsDto queryCourseParamsDto) {
+   public Result list(@RequestBody QueryCourseParamsBO queryCourseParamsBO) {
        // TODO 当前登录用户所属机构id，暂用固定值
 //        Long companyId = 1232141425L;
        return Result.success();
@@ -32,7 +31,7 @@ public class CourseBaseController {
     * 新增课程
     */
    @PostMapping("/course")
-   public Result createCourseBase(@RequestBody @Validated(ValidationGroups.Insert.class) AddCourseDto addCourseDto) {
+   public Result createCourseBase(@RequestBody @Validated(ValidationGroups.Insert.class) AddCourseBO addCourseBO) {
        // TODO 获取到用户所属机构的id，暂用固定值
        Long companyId = 1232141425L;
        return Result.success();
@@ -50,7 +49,7 @@ public class CourseBaseController {
     * 修改课程
     */
    @PutMapping("/course")
-   public Result modifyCourseBase(@RequestBody @Validated(ValidationGroups.Update.class) EditCourseDto editCourseDto) {
+   public Result modifyCourseBase(@RequestBody @Validated(ValidationGroups.Update.class) EditCourseBO editCourseBO) {
        // TODO 获取到用户所属机构的id，暂用固定值
        Long companyId = 1232141425L;
        return Result.success();

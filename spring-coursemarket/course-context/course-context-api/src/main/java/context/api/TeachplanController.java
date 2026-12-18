@@ -1,13 +1,11 @@
 package context.api;
 
-import context.model.dto.BindTeachplanMediaDto;
-import context.model.dto.SaveTeachplanDto;
-import context.model.dto.TeachplanDto;
+import com.branch.response.Result;
+import context.bo.BindTeachplanMediaBO;
+import context.bo.SaveTeachplanBO;
 import context.service.TeachplanService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/teachplan")
@@ -28,7 +26,7 @@ public class TeachplanController {
     * 课程计划创建或修改
     */
    @PostMapping
-   public Result saveTeachplan(@RequestBody SaveTeachplanDto teachplan) {
+   public Result saveTeachplan(@RequestBody SaveTeachplanBO teachplan) {
        return Result.success(teachplanService.saveTeachplan(teachplan));
    }
 
@@ -36,7 +34,7 @@ public class TeachplanController {
     * 课程计划和媒资信息绑定
     */
    @PostMapping("/association/media")
-   public Result associationMedia(@RequestBody BindTeachplanMediaDto bindTeachplanMediaDto) {
-       return Result.success(teachplanService.associationMedia(bindTeachplanMediaDto));
+   public Result associationMedia(@RequestBody BindTeachplanMediaBO bindTeachplanMediaBO) {
+       return Result.success(teachplanService.associationMedia(bindTeachplanMediaBO));
    }
 }

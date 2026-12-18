@@ -14,6 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("course_publish_pre")
+
 public class CoursePublishPre implements Serializable {
 
     private static final long serialVersionUID = 1L;

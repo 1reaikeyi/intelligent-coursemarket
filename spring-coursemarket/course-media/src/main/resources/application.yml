@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: xourse-media
+  config:
+    import:
+      - classpath:applicayion-dev.yml
+      - classpath:nacos.yml
+  profiles:
+    active: dev

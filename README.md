@@ -9,7 +9,8 @@
     <img src="https://img.shields.io/badge/Node.js-20.+ -6DB33F?style=flat-square&logo=vuedotjs&logoColor=white" alt="vue" />
     <h5>项目结构：说明/wiki.md</h5>
 </div>
-面向 C2B2C 模式的智能课程市场：上架 RAG、多模态、工具、工作流、MCP 等智能体，平台基于 Spring Cloud + Spring AI 构建。
+后端利用 Spring cloud的高效与安全性提供 RESTful API 服务，前端借助 Vue 3 实现流畅的用户交互体验的构建的现代化前后端分离系统。面向 C2B2C 模式的智能课程市场：上架 RAG、多模态、工具、工作流、MCP 等智能体。
+
 # 前端说明
 
 |<img src="说明/前端功能/1.png" alt="封面" style="zoom:50%;" />  |  |
@@ -18,19 +19,28 @@
 
 # 后端说明
 
-spring ai open-ai
+1智能体
+
+1.1spring ai open-ai
 
 [RAG智能体](说明/RAG智能体.md)
 
 [img智能体](说明/img智能体.md)
 
-spring ai alibaba graph
+1.2spring ai alibaba graph
 
 [循环多节点智能体](说明/循环多节点智能体.md)
 
 [路由多节点智能体](说明/路由多节点智能体.md)
 
-spring mcp
+1.3spring mcp
 
 [MCP智能体](说明/MCP智能体.md)
 
+2course-context
+
+[course-context](说明/course-context.md)
+
+3course-media
+
+[course-media](说明/course-media.md)

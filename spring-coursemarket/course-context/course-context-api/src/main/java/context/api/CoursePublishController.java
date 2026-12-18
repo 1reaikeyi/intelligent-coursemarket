@@ -1,15 +1,15 @@
 package context.api;
 
+import com.branch.response.Result;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import context.model.dto.CourseBaseInfoDto;
-import context.model.dto.CoursePreviewDto;
-import context.model.dto.TeachplanDto;
+import context.bo.CourseBaseInfoBO;
+import context.bo.CoursePreviewBO;
+import context.bo.TeachplanBO;
 import context.model.entity.CoursePublish;
 import context.service.CoursePublishService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -28,26 +28,26 @@ public class CoursePublishController {
     */
    @GetMapping("/course/whole/{courseId}")
    public Result getCoursePublish(@PathVariable("courseId") Long courseId) {
-       CoursePreviewDto coursePreviewDto = new CoursePreviewDto();
+       CoursePreviewBO coursePreviewBO = new CoursePreviewBO();
        // 查询课程发布表
        CoursePublish coursePublish = coursePublishService.getCoursePublish(courseId);
        if (coursePublish == null) {
-           return coursePreviewDto;
+
        }
        // 填充课程基本信息
-       CourseBaseInfoDto courseBaseInfoDto = new CourseBaseInfoDto();
-       BeanUtils.copyProperties(coursePublish, courseBaseInfoDto);
+       CourseBaseInfoBO courseBaseInfoBO = new CourseBaseInfoBO();
+       BeanUtils.copyProperties(coursePublish, courseBaseInfoBO);
        // 课程计划信息（发布表中以 JSON 存储）
        String teachplanJson = coursePublish.getTeachplan();
        try {
-           List<TeachplanDto> teachplanDtos = OBJECT_MAPPER.readValue(teachplanJson,
-                   new TypeReference<List<TeachplanDto>>() {});
-           coursePreviewDto.setTeachplans(teachplanDtos);
+           List<TeachplanBO> teachplanBOs = OBJECT_MAPPER.readValue(teachplanJson,
+                   new TypeReference<List<TeachplanBO>>() {});
+           coursePreviewBO.setTeachplans(teachplanBOs);
        } catch (Exception e) {
            e.printStackTrace();
        }
-       coursePreviewDto.setCourseBase(courseBaseInfoDto);
-       return Result.success(coursePreviewDto);
+       coursePreviewBO.setCourseBase(courseBaseInfoBO);
+       return Result.success(coursePreviewBO);
    }
 
    /**
@@ -56,7 +56,7 @@ public class CoursePublishController {
    @GetMapping("/coursepreview/{courseId}")
    public Result preview(@PathVariable("courseId") Long courseId) {
        ModelAndView modelAndView = new ModelAndView();
-       CoursePreviewDto coursePreviewInfo = coursePublishService.getCoursePreviewInfo(courseId);
+       CoursePreviewBO coursePreviewInfo = coursePublishService.getCoursePreviewInfo(courseId);
        modelAndView.addObject("model", coursePreviewInfo);
        modelAndView.setViewName("course_template");
        return Result.success(modelAndView);

@@ -27,4 +27,10 @@ public class Result<T> {
         result.code = 0;
         return result;
     }
+    public static <T> Result<T> error(Integer code, String msg) {
+        Result result = new Result();
+        result.msg = msg;
+        result.code = code;
+        return result;
+    }
 }

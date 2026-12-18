@@ -11,14 +11,9 @@ public class CITest {
     private Generator generator;
     @Test
     public void generate() {
-        generator.generate("course_base");
-        generator.generate("course_category");
-        generator.generate("course_market");
-        generator.generate("course_publish");
-        generator.generate("course_publish_pre");
-        generator.generate("course_teacher");
-        generator.generate("teachplan");
-        generator.generate("teachplan_media");
-       
+        generator.generate("media_files");
+        generator.generate("media_process");
+        generator.generate("media_process_history");
+
     }
 }

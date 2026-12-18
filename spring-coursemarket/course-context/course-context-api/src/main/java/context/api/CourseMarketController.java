@@ -1,4 +1,4 @@
-package com.coursemarket.controller;
+package context.api;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
