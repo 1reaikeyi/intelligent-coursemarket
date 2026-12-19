@@ -30,13 +30,11 @@ public class MediaFilesController {
     private MediaFilesService mediaFileService;
 
     @Operation(summary = "上传图片", description = "传入用户信息保存，返回上传结果")
-    @RequestMapping(value = "/upload/courseFile",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public Result upload(@RequestParam("file") MultipartFile file,
+    @PostMapping(value = "/upload/courseFile",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Result<UploadFileVO> upload(@RequestParam("file") MultipartFile file,
                          @RequestParam(value= "objectName",required=false) String objectName) throws IOException {
-
         //准备上传文件的信息
         var uploadFileBO = new UploadFileBO();
-
         uploadFileBO.setFile(file);
         //原始文件名称
         uploadFileBO.setFilename(file.getOriginalFilename());
@@ -47,7 +45,7 @@ public class MediaFilesController {
         //标签
         uploadFileBO.setTags("course");
         //上传人
-        // uploadFileBO.setUsername("admin");
+        uploadFileBO.setUsername("admin");
         //存储名称
         uploadFileBO.setObjectName(objectName);
 
@@ -56,5 +54,10 @@ public class MediaFilesController {
         UploadFileVO uploadFileVO = mediaFileService.uploadFile(companyId,uploadFileBO);
         return Result.success(uploadFileVO);
     }
-
+    @Operation(summary = "下载图片", description = "下载")
+    @GetMapping(value = "/download/courseFile",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Result download(){
+//        mediaFileService.downloadFileFromMinIO();
+        return Result.success();
+    }
 }

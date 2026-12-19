@@ -27,7 +27,7 @@ public class MediaFiles implements Serializable {
     /**
      * 文件id,md5值
      */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.INPUT)
     private String id;
 
     /**
@@ -53,18 +53,6 @@ public class MediaFiles implements Serializable {
      */
     @TableField("bucket")
     private String bucket;
-
-    /**
-     * 存储路径
-     */
-    @TableField("file_path")
-    private String filePath;
-
-    /**
-     * 文件id
-     */
-    @TableField("file_id")
-    private String fileId;
 
     /**
      * 媒资文件访问地址

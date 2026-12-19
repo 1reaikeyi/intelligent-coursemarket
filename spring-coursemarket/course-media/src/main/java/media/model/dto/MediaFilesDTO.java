@@ -1,8 +1,5 @@
 package media.model.dto;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -10,7 +7,7 @@ import java.time.LocalDateTime;
 
 
 @Data
-public class UploadFileDTO implements Serializable {
+public class MediaFilesDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -39,15 +36,6 @@ public class UploadFileDTO implements Serializable {
      */
     private String bucket;
 
-    /**
-     * 存储路径
-     */
-    private String filePath;
-
-    /**
-     * 文件id
-     */
-    private String fileId;
 
     /**
      * 媒资文件访问地址
