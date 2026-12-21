@@ -33,8 +33,8 @@ public class MediaProcess implements Serializable {
     /**
      * 文件标识
      */
-    @TableField("file_id")
-    private String fileId;
+    @TableField("media_id")
+    private String mediaId;
 
     /**
      * 文件名称
@@ -51,8 +51,8 @@ public class MediaProcess implements Serializable {
     /**
      * 存储路径
      */
-    @TableField("file_path")
-    private String filePath;
+    @TableField("upload_id")
+    private String uploadId;
 
     /**
      * 状态,1:未处理，2：处理成功  3处理失败

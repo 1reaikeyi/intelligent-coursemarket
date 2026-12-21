@@ -33,8 +33,8 @@ public class MediaProcessHistory implements Serializable {
     /**
      * 文件标识
      */
-    @TableField("file_id")
-    private String fileId;
+    @TableField("media_id")
+    private String mediaId;
 
     /**
      * 文件名称

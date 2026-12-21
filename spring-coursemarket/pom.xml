@@ -19,6 +19,7 @@
         <module>course-gateway</module>
         <module>course-media</module>
         <module>course-generator</module>
+        <module>course-auth</module>
 
     </modules>
 

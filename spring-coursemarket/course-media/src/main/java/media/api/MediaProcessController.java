@@ -1,4 +1,4 @@
-package media.controller;
+package media.api;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2026-12-17
  */
 @RestController
-@RequestMapping("/media-process")
+@RequestMapping("/process")
 public class MediaProcessController {
 
 }

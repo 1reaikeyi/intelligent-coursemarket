@@ -1,3 +1,4 @@
+#搭建完成后上传nacos
 spring:
   datasource:
     url: jdbc:postgresql://192.168.80.130:5432/use_course

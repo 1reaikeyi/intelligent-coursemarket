@@ -1,15 +1,18 @@
 package media.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
+import jakarta.servlet.http.HttpServletResponse;
 import media.model.bo.UploadFileBO;
 
 import media.model.dto.MediaFilesDTO;
+import media.model.vo.ChunkPartVO;
 import media.model.vo.UploadFileVO;
 import media.model.entity.MediaFiles;
 
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 
 /**
  * <p>
@@ -25,11 +28,14 @@ public interface MediaFilesService extends IService<MediaFiles> {
      * 上传文件
      */
     UploadFileVO uploadFile(Long companyId, UploadFileBO uploadFileBO);
-
     /**
-     * 根据文件 MD5 检查数据库是否已有文件记录
+     * 从minio下载文件
      */
-    Boolean checkFile(String fileMd5);
+    void downloadFileFromMinIO(String objectName, HttpServletResponse response);
+    /**
+     * 根据文件id 检查数据库是否已有文件记录
+     */
+    Boolean checkFile(String mediaId_Md5);
 
     /**
      * 将文件上传到 MinIO，成功后返回访问地址
@@ -42,23 +48,29 @@ public interface MediaFilesService extends IService<MediaFiles> {
     UploadFileVO uploadFileDB(MediaFilesDTO mediaFilesDTO);
 
     /**
-     * 检查分块是否存在
+     * 分片上传，返回 uploadId；文件已存在（秒传）时返回 null
+     *
+     * @param fileMd5  文件 md5，同时作为 MinIO 中的 objectName
+     * @param fileType 文件类型，写入对象的 content-type
      */
-    Boolean checkChunk(String fileMd5, int chunkIndex);
+    String chunkUpload(String fileMd5, String fileType);
 
     /**
-     * 上传分块
+     * 查询某次上传已成功上传的分片，用于断点续传
      */
-    Boolean uploadChunk(String fileMd5,int chunk,String localChunkFilePath);
-
-
-    /**
-     * 合并分块
-     */
-    Boolean mergechunks(Long companyId,String fileMd5,int chunkTotal,UploadFileBO uploadFileBO);
+    List<ChunkPartVO> listUploadedChunks(String fileMd5);
 
     /**
-     * 从minio下载文件
+     * 合并分片并入库
+     *
+     * @param chunkTotal 分片总数，用于校验分片是否齐全
      */
-    void downloadFileFromMinIO(String bucket, String objectName);
+    UploadFileVO mergeChunks(Long companyId, String fileMd5, String uploadId, int chunkTotal, UploadFileBO uploadFileBO);
+
+    /**
+     * 取消分片上传，清理已上传的分片
+     */
+    void abortChunkUpload(String fileMd5, String uploadId);
+
+
 }

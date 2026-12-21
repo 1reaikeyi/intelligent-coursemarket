@@ -1,6 +1,6 @@
 spring:
   application:
-    name: xourse-media
+    name: course-media
   config:
     import:
       - classpath:applicayion-dev.yml

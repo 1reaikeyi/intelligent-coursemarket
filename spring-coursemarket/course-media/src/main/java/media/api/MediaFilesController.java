@@ -3,6 +3,7 @@ package media.api;
 import com.branch.response.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletResponse;
 import media.model.bo.UploadFileBO;
 import media.model.vo.UploadFileVO;
 import media.service.MediaFilesService;
@@ -54,10 +55,11 @@ public class MediaFilesController {
         UploadFileVO uploadFileVO = mediaFileService.uploadFile(companyId,uploadFileBO);
         return Result.success(uploadFileVO);
     }
-    @Operation(summary = "下载图片", description = "下载")
+    @Operation(summary = "下载图片", description = "下载图片")
     @GetMapping(value = "/download/courseFile",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public Result download(){
-//        mediaFileService.downloadFileFromMinIO();
+    public Result download(@RequestParam("objectName") String objectName, HttpServletResponse response){
+        //调用service下载图片
+       mediaFileService.downloadFileFromMinIO(objectName,response);
         return Result.success();
     }
 }
