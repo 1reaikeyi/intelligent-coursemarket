@@ -1,4 +1,4 @@
-package com.branch.exception;
+package com.branch.valid;
 
 
 public class ValidationGroups {

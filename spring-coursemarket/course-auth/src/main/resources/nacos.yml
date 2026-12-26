@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://192.168.80.130:5432/use_course
+    username: postgres
+    password: ${DB_PASSWORD}
+  data:
+    redis:
+      host: 192.168.80.130
+      port: 6379
+      password: ${DB_PASSWORD}
+      database: 1
+      timeout: 3000ms
+
+
+# jwt配置
+jwt:
+  # 设置jwt签名加密时使用的秘钥
+  secret-key: huawei_secret_for_spring_security_generation_as_jwt_to_use_admin
+  # 设置jwt过期时间
+  ttl: 864000000
+  # 设置刷新时间
+  refresh-ttl: 864000000
+
+path:
+  login: auth/login
+  register: auth/register
+
+# 安全配置
+security:
+  white-list:
+    - /login
+    - /error
+    - /favicon.ico
+    # 接口文档
+    - /doc.html
+    - /webjars/**
+    - /v3/api-docs/**
+    - /swagger-ui/**
+    - /swagger-resources/**
+
+

@@ -1,5 +1,5 @@
-import start.GeneratorApplication;
-import start.Generator;
+import com.branch.GeneratorApplication;
+import com.branch.Generator;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -11,9 +11,6 @@ public class CITest {
     private Generator generator;
     @Test
     public void generate() {
-        generator.generate("media_files");
-        generator.generate("media_process");
-        generator.generate("media_process_history");
-
+        generator.generate("auth_user");
     }
 }

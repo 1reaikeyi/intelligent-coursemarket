@@ -1,0 +1,9 @@
+spring:
+  data:
+    redis:
+      host: 192.168.80.130
+      port: 6379
+      password: ${DB_PASSWORD}
+      database: 1
+      timeout: 3000ms
+     

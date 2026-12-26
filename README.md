@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/Node.js-20.+ -6DB33F?style=flat-square&logo=vuedotjs&logoColor=white" alt="vue" />
     <h5>项目结构：说明/wiki.md</h5>
 </div>
-后端利用 Spring cloud的高效与安全性提供 RESTful API 服务，前端借助 Vue 3 实现流畅的用户交互体验的构建的现代化前后端分离系统。面向 C2B2C 模式的智能课程市场：上架 RAG、多模态、工具、工作流、MCP 等智能体。
+后端利用nacos + Spring cloud的高效与安全性提供 RESTful API 服务，前端借助 Vue 3 实现流畅的用户交互体验的构建的现代化前后端分离系统。面向 C2B2C 模式的智能课程agent+后台管理,上架 RAG、多模态、工具、工作流、MCP 等智能体。
 
 # 前端说明
 
@@ -19,7 +19,7 @@
 
 # 后端说明
 
-1智能体
+## 1智能体
 
 1.1spring ai open-ai
 
@@ -37,10 +37,18 @@
 
 [MCP智能体](说明/MCP智能体.md)
 
-2course-context
+## 2course-context
 
 [course-context](说明/course-context.md)
 
-3course-media
+## 3course-media
 
 [course-media](说明/course-media.md)
+
+## 4course-auth
+
+[course-auth](说明/course-auth.md)
+
+## 5course-gateway
+
+[course-gateway](说明/course-gateway.md)

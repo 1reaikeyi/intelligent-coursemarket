@@ -1,7 +1,7 @@
 package com.branch.exception.handle;
 
 import com.branch.exception.ErrorCode;
-import com.branch.response.Result;
+import com.branch.result.Result;
 import org.springframework.core.annotation.Order;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.MethodArgumentNotValidException;

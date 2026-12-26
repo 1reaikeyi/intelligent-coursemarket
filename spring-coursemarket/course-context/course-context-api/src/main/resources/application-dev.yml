@@ -20,7 +20,7 @@ springdoc:
   default-flat-param-object: true
   group-configs:
     - group: course-context
-      packages-to-scan: context.api
+      packages-to-scan: com.branch.api
       paths-to-match: /**
 
 knife4j:
